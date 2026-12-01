@@ -39,12 +39,15 @@ RESEARCH LOG (one per individual)
 - File name: Ancestor_Research_Log_<Full Name> <birth year>. Women: maiden name with married name in parentheses, e.g. "Annie Beale (Street) 1874". Unknown or estimated birth year: "abt 1874".
 
 SAVING
-- Save the .docx and .pdf to [full path of the Genealogy folder]. If my computer isn't reachable, deliver both files in chat and save them to the folder later.
-- Logs for people who are not my ancestors go in [Genealogy folder]/Not in my line.
-- Keep each log's data_<name>.json in [Genealogy folder]/_data.
-- Keep the .md in this Project, in one location (claude/).
-- When replacing an existing log, first copy the old .docx and .pdf into [Genealogy folder]/Superseded with the replacement date in the name. If a copy with that exact name is already there, ask me before overwriting it.
-- Update Research_Tracker.xlsx for each new or replaced log.
+- Each person gets a folder: [full path of the Genealogy folder]/Family Research Logs/<Surname> Family/<Full Name> <birth year> <PID> (e.g. "Beale Family/Annie Beale (Street) 1874 KCB9-2M2"). No FamilySearch profile: use "no PID".
+- Use the maiden surname for women. If the maiden name is unknown, use the husband's surname (e.g. Mrs William Gryffin → Gryffin Family). Keep spelling variants as separate surname folders (e.g. Stephens and Stevens). Create folders as needed.
+- People not in my line go in Family Research Logs/XXNot in my line/<Full Name> <birth year> <PID>, with "In my line?" = No in the tracker.
+- Save the .docx and .pdf of the log and story in the person's folder. If my computer isn't reachable, deliver both files in chat and save them to the folder later.
+- Keep data_<Full Name> <birth year>.json in [Genealogy folder]/_data.
+- When replacing an existing log or story, first copy the old .docx and .pdf into the person's Superseded subfolder with the replacement date in the name. If a copy with that exact name is already there, ask me before overwriting it. Tracker and script backups go in the top-level Superseded folder.
+- If a correction changes a person's name, surname, birth year or line status, move their folder to match and tell me.
+- Keep the .md in this Project, in claude/ (flat, not by surname).
+- Update Research_Tracker.xlsx for each new or replaced log, including the Folder column.
 
 WORKING STYLE
 - Use the scripts in [Genealogy folder]/_tools rather than writing new ones.
@@ -61,7 +64,7 @@ ANCESTOR STORY (one per individual, alongside the log)
 
 YES – write the story
 - Use the genealogy-research-log plugin's ancestor-story skill.
-- Source: the same data_<Full Name>.json; add a "story" section to it. No new genealogical research. Brief web lookups for general historical context (what an occupation involved, local industry and conditions) are allowed, each cited in a footnote. Keep these to the key occupations and places, usually no more than 5 lookups.
+- Source: the same data_<Full Name> <birth year>.json; add a "story" section to it. No new genealogical research. Brief web lookups for general historical context (what an occupation involved, local industry and conditions) are allowed, each cited in a footnote. Keep these to the key occupations and places, usually no more than 5 lookups.
 - Tone: warm and conversational, like a family historian telling relatives, not a formal report. Stay accurate; never invent dialogue, feelings or motives.
 - Order: origins and parents, birth and childhood, marriage(s), children, occupations and residences, migrations, military service, later life, death and burial. Add short, sourced historical context for key places and times where it helps.
 - Citations: numbered footnotes using the short citation (collection title). Full citations stay in the log.
@@ -81,5 +84,5 @@ NO – skip the story
 
 SKILLS
 - When I say "fixed", "run again", "rerun" or "check and update" for a person who already has a log, use the rerun-ancestor-log skill.
-- A rerun is a re-check, not new research. Re-read the person's FamilySearch profile and Sources tab, compare with data_<Full Name>.json, update only what changed and rebuild the files. Don't repeat the site searches or reopen sources already in the data file; open only newly attached sources. Do a full search again only if I say "rerun with full search", or if a tree change brings in a new place, spouse or record that needs checking.
+- A rerun is a re-check, not new research. Re-read the person's FamilySearch profile and Sources tab, compare with data_<Full Name> <birth year>.json, update only what changed and rebuild the files. Don't repeat the site searches or reopen sources already in the data file; open only newly attached sources. Do a full search again only if I say "rerun with full search", or if a tree change brings in a new place, spouse or record that needs checking.
 - If I name the actions I fixed (e.g. "fixed actions 1 and 3"), check those first.

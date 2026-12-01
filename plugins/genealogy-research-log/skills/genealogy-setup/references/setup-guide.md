@@ -61,13 +61,13 @@ Remind the user: they are responsible for following each site's terms of use. Cl
 
 - Suggest a folder named `Genealogy` in Documents if they do not have one.
 - In the Claude desktop app, they add the folder to the task (the add-folder or folder-access option). Claude can also ask for access.
-- Subfolders Claude creates: `_tools` (the toolkit), `_data` (one data file per log), `Superseded` (older versions), `Not in my line` (people who are not ancestors), `_claude_staging` (working copies for the Project).
+- Subfolders Claude creates: `Family Research Logs` (one `<Surname> Family` folder per surname, and inside it one folder per person, `<Full Name> <year> <PID>`, holding that person's log, story and a `Superseded` folder of older copies; people who are not ancestors go in `Family Research Logs/XXNot in my line`), `_tools` (the toolkit), `_data` (one data file per log), `Superseded` (tracker and script backups), `_claude_staging` (working copies for the Project).
 
 ## 6–7. Toolkit
 
-Files: `refill.py`, `makemd.py`, `extract.py`, `helpers.py`, `tracker.py`, `make_log.sh`, `story.py`, `Research_Log_Template.docx`, `data_SKELETON.json`.
+Files: `refill.py`, `makemd.py`, `extract.py`, `helpers.py`, `folders.py`, `tracker.py`, `make_log.sh`, `story.py`, `Research_Log_Template.docx`, `data_SKELETON.json`.
 
-Updating from an older version of the plugin: copy any new or changed toolkit files into `_tools` (for 0.3.0: the new `story.py` and the updated `tracker.py`), telling the user which files are replaced. Their research data and tracker entries are kept.
+Updating from an older version of the plugin: copy any new or changed toolkit files into `_tools` (for 0.5.0: the new `folders.py` and the updated `make_log.sh`, `story.py` and `tracker.py`; for 0.3.0: the new `story.py` and the updated `tracker.py`), telling the user which files are replaced. Their research data and tracker entries are kept. Before replacing scripts, copy the old ones into `Superseded/` as `<name> (<date>, before <version>).<ext>`. Updating to 0.5.0 from an older version: first back up the whole Genealogy folder, then run `python3 _tools/folders.py --organize` (dry run, shows every move) and, once the user approves, `--organize --apply` to move existing logs, stories and Superseded copies into person folders (a list of moves is written to `Organize_Log_<date>.csv`). Superseded copies saved under an older name or year are left in the top-level `Superseded/` — move them by hand into the right person's `Superseded/`. Then run `tracker.py` and give the user the new SAVING section of the Project instructions.
 
 Claude also writes `timezone.txt` with the user's time zone (one IANA name, e.g. `America/Denver`). The scripts use it for the dates in Superseded file names, citation "accessed" dates and the tracker. Without it they use UTC, which can put dates a day off. If the user moves, they change that one line.
 

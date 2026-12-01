@@ -18,12 +18,13 @@ Never change the template's formatting; `refill.py` copies its styles row by row
 
 | Item | Where |
 |---|---|
-| `Ancestor_Research_Log_<name>.docx` and `.pdf` | Genealogy folder (or `Not in my line/` for non-ancestors) |
+| Person folder | `Family Research Logs/<Surname> Family/<Full Name> <year> <PID>/` (maiden surname for women; husband's surname if unknown; "no PID" if there is no profile). Non-ancestors: `Family Research Logs/XXNot in my line/<Full Name> <year> <PID>/`. Made by `folders.py`. |
+| `Ancestor_Research_Log_<name>.docx` and `.pdf` | The person folder |
 | `data_<name>.json` | `_data/` — the source of truth; edit it and re-run make_log.sh to update a log |
 | `.md` copy | `_claude_staging/`, then saved to the Claude Project at `claude/<file name>.md` |
-| Older versions | `Superseded/<file name> (yyyy-mm-dd).docx` / `.pdf` |
+| Older versions | `<person folder>/Superseded/<file name> (yyyy-mm-dd).docx` / `.pdf`. The top-level `Superseded/` keeps only tracker and script backups. |
 | `Ancestor_Story_<name>.docx` and `.pdf` | Next to the log; built by `story.py` (see the ancestor-story skill) |
-| Tracker | `Research_Tracker.xlsx`, rebuilt by `tracker.py` (keeps the user's yellow-column entries and the Story (Y/N) column) |
+| Tracker | `Research_Tracker.xlsx`, rebuilt by `tracker.py` (keeps the user's yellow-column entries and the Story (Y/N) column; "In my line?" comes from the folder; the Folder column links to each person folder) |
 | Toolkit | `_tools/` (with `timezone.txt`: the user's time zone, used for all dates) |
 
 ## data.json

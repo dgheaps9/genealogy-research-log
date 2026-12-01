@@ -1,19 +1,23 @@
 #!/bin/bash
-# make_log.sh "<Full Name> <year>" [subfolder]
+# make_log.sh "<Full Name> <year>" ["Not in my line"]
 # Builds the .docx, .pdf and .md research log from _data/data_<Full Name> <year>.json.
-# Any existing log of the same name is first copied to Superseded with today's date.
+# The log is saved in the person's folder: Family Research Logs/<Surname> Family/<Full Name> <year> <PID>
+# (or Family Research Logs/XXNot in my line/... when "Not in my line" is given) - see folders.py.
+# Any existing log of the same name is first copied to the person's Superseded subfolder with today's date.
 # The .md copy (for the Claude Project) is also placed in _claude_staging.
 # Run from anywhere; the Genealogy folder is the folder that contains this _tools folder.
 set -e
 TZF="$(dirname "$0")/timezone.txt"; export TZ="$( [ -s "$TZF" ] && head -1 "$TZF" | tr -d "[:space:]" || echo UTC)"   # your time zone from _tools/timezone.txt (the shell may run in UTC)
 T="$(cd "$(dirname "$0")" && pwd)"; G="$(dirname "$T")"
-B="$1"; SUB="${2:-.}"; N="Ancestor_Research_Log_$B"; D=$(date +%F)
-[ -z "$B" ] && { echo 'usage: make_log.sh "<Full Name> <year>" [subfolder]'; exit 1; }
+B="$1"; N="Ancestor_Research_Log_$B"; D=$(date +%F)
+[ -z "$B" ] && { echo 'usage: make_log.sh "<Full Name> <year>" ["Not in my line"]'; exit 1; }
 [ -f "$G/_data/data_$B.json" ] || { echo "missing $G/_data/data_$B.json"; exit 1; }
-cd "$G"; mkdir -p Superseded _data _claude_staging "$SUB"
+cd "$G"; mkdir -p _data _claude_staging
+SUB="$(python3 "$T/folders.py" "$B" ${2:+"$2"} | tail -1)"; [ -n "$SUB" ] && [ -d "$SUB" ] || { echo "could not make the person's folder"; exit 1; }
 for e in docx pdf; do
   if [ -f "$SUB/$N.$e" ]; then
-    if [ -f "Superseded/$N ($D).$e" ]; then echo "NOTE: Superseded/$N ($D).$e already exists - not overwritten"; else cp "$SUB/$N.$e" "Superseded/$N ($D).$e"; fi
+    mkdir -p "$SUB/Superseded"
+    if [ -f "$SUB/Superseded/$N ($D).$e" ]; then echo "NOTE: $SUB/Superseded/$N ($D).$e already exists - not overwritten"; else cp "$SUB/$N.$e" "$SUB/Superseded/$N ($D).$e"; fi
   fi
 done
 W="$(mktemp -d)"; cd "$W"

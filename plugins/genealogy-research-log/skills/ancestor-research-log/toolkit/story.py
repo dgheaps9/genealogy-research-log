@@ -1,10 +1,11 @@
 # story.py - builds the Ancestor Story (.docx, .pdf, .md) from the "story" section of _data/data_<Full Name> <year>.json.
 # Usage:
-#   python3 story.py "<Full Name> <year>" [subfolder]        build the story (subfolder defaults to wherever the log is)
+#   python3 story.py "<Full Name> <year>" ["Not in my line"] build the story; it is saved in the person's folder, next to
+#                                                            the log (Family Research Logs/<Surname> Family/<Full Name> <year> <PID>)
 #   python3 story.py "<Full Name> <year>" --status N         story declined: records N, adds "Story declined <date>" to the
 #                                                            log's Research Notes and rebuilds the log with make_log.sh
 #   python3 story.py "<Full Name> <year>" --status awaiting  no answer yet: records "N – awaiting answer" (log unchanged)
-# An existing story of the same name is first copied to Superseded with today's date (an existing copy is never overwritten).
+# An existing story of the same name is first copied to the person's Superseded subfolder with today's date (an existing copy is never overwritten).
 # The .md copy (for the Claude Project) goes to _claude_staging. Research_Tracker.xlsx is refreshed at the end (tracker.py).
 #
 # "story" section of data.json (footnote markers [^1], [^2] ... match the order of "footnotes"):
@@ -141,8 +142,9 @@ def main():
     if not os.path.exists(J): sys.exit('missing ' + J)
     data = json.load(open(J))
     status = a[a.index('--status') + 1] if '--status' in a and len(a) > a.index('--status') + 1 else None
-    sub = a[1] if len(a) > 1 and not a[1].startswith('--') else \
-        ('Not in my line' if os.path.exists(f'{G}/Not in my line/Ancestor_Research_Log_{B}.docx') else '.')
+    nil = a[1] if len(a) > 1 and not a[1].startswith('--') else None   # "Not in my line" (optional)
+    sys.path.insert(0, T); import folders
+    sub = folders.person_folder(B, True if nil and nil.strip().lower() in ('not in my line', folders.NIL.lower()) else None)
 
     if status:   # story declined or awaiting an answer
         st = {'N': 'N', 'n': 'N', 'awaiting': 'N – awaiting answer'}.get(status, status)
@@ -150,17 +152,18 @@ def main():
         if st == 'N' and not any('Story declined' in json.dumps(n, ensure_ascii=False) for n in data['notes']):
             data['notes'].append([['STORY: ', True], [f'Story declined {today()}', False]])
         json.dump(data, open(J, 'w'), ensure_ascii=False, indent=1)
-        if st == 'N': subprocess.run(['bash', os.path.join(T, 'make_log.sh'), B, sub], check=True)
+        if st == 'N': subprocess.run(['bash', os.path.join(T, 'make_log.sh'), B] + ([nil] if nil else []), check=True)
         tracker(); print('story status:', st); return
 
     s = data.get('story') or sys.exit('no "story" section in ' + J)
     check(s)
     byline = s['byline'] + ' · Written ' + today()
     N = 'Ancestor_Story_' + B; D = datetime.datetime.now(_tz()).strftime('%F')
-    os.chdir(G); os.makedirs('Superseded', exist_ok=True); os.makedirs('_claude_staging', exist_ok=True); os.makedirs(sub, exist_ok=True)
+    os.chdir(G); os.makedirs('_claude_staging', exist_ok=True); os.makedirs(sub, exist_ok=True)
     for e in ('docx', 'pdf'):
         if os.path.exists(f'{sub}/{N}.{e}'):
-            dst = f'Superseded/{N} ({D}).{e}'
+            os.makedirs(f'{sub}/Superseded', exist_ok=True)
+            dst = f'{sub}/Superseded/{N} ({D}).{e}'
             if os.path.exists(dst): print(f'NOTE: {dst} already exists - not overwritten')
             else: shutil.copy2(f'{sub}/{N}.{e}', dst)
     W = tempfile.mkdtemp()
