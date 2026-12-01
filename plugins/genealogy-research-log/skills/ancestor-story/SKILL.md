@@ -34,7 +34,7 @@ Follow `references/story-format.md`. In short:
 ## 3. Build
 
 1. Add the `story` section to the data file (format in `references/story-format.md`).
-2. Run `python3 "<Genealogy>/_tools/story.py" "<Full Name> <year>"`. It copies any older story to `Superseded/` with today's date (if a copy with that name already exists it says so — ask the user before overwriting), builds `Ancestor_Story_<Full Name> <year>.docx` and `.pdf` next to the log (including `Not in my line/`), writes the `.md` to `_claude_staging/`, and refreshes `Research_Tracker.xlsx` (Story (Y/N) = Y).
+2. Run `python3 "<Genealogy>/_tools/story.py" "<Full Name> <year>"`. It saves the story in the person's folder next to the log, copies any older story to that folder's `Superseded/` with today's date (if a copy with that name already exists it says so — ask the user before overwriting), builds `Ancestor_Story_<Full Name> <year>.docx` and `.pdf` next to the log (including `Not in my line/`), writes the `.md` to `_claude_staging/`, and refreshes `Research_Tracker.xlsx` (Story (Y/N) = Y).
 3. If no PDF was made (LibreOffice missing), convert the .docx in the workspace and copy the PDF back next to it.
 
 ## 4. Check and deliver

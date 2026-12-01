@@ -9,7 +9,7 @@ The user has made some of the log's suggested Tree Actions (or other fixes) in F
 
 ## 0. Start
 
-1. Identify the person (name, or name and PID). Find the Genealogy folder (connected folder with `_tools/make_log.sh`) and the existing log in it or in `Not in my line/`.
+1. Identify the person (name, or name and PID). Find the Genealogy folder (connected folder with `_tools/make_log.sh`) and the person's folder with `python3 "<Genealogy>/_tools/folders.py" "<Full Name> <year>"` (it prints the folder under `Family Research Logs/` and moves any old flat-layout files into it).
 2. Load `_data/data_<Full Name> <year>.json`. If it is missing, make it with `python3 _tools/extract.py "<log.docx>" "_data/data_<Full Name> <year>.json"`.
 3. If no log exists, say so and offer a full research run (ancestor-research-log skill) instead.
 4. Make a short task list: re-read FamilySearch, compare, update data, rebuild log, story, tracker, Project copies.
@@ -35,7 +35,7 @@ Do not repeat the site searches, and do not reopen sources already in the data f
 
 ## 4. Rebuild and update
 
-1. `bash "<Genealogy>/_tools/make_log.sh" "<Full Name> <year>"` (add `"Not in my line"` for non-ancestors). The old log goes to `Superseded/` with today's date; if a copy with that name already exists, ask before overwriting.
+1. `bash "<Genealogy>/_tools/make_log.sh" "<Full Name> <year>"` (add `"Not in my line"` for non-ancestors). The old log goes to the person folder's `Superseded/` with today's date; if a copy with that name already exists, ask before overwriting.
 2. If the data file has a `story` section: update any story facts the corrections changed (keep the rest as written; footnote numbers must still match) and run `python3 "<Genealogy>/_tools/story.py" "<Full Name> <year>"`. If it has none, don't ask about a story unless the user does.
 3. `python3 "<Genealogy>/_tools/tracker.py"`. Removed Tree Actions lower the "Tree Actions in log" count, so tell the user to reset their "Tree Actions done" entry for this person (usually to 0).
 4. If this conversation belongs to a Claude Project, save the updated log .md (and story .md, if rebuilt) to `claude/`, replacing the earlier copies.
