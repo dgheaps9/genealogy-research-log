@@ -75,9 +75,10 @@ They need Python 3 with python-docx and openpyxl. LibreOffice (free) makes the P
 
 ## 8. Claude Project
 
-- In Claude, create a Project (e.g. "Family Search").
+- In Claude, create a Project (e.g. "Family Search"). Use a **classic Project**: if a **Project coordinator** switch appears after clicking **New project**, leave it off. In a classic Project each ancestor's chat is listed under the Project in the sidebar. The new (beta) Projects run as one conversation with threads inside it, so ancestors are not listed one by one. If the user's account only offers the new version, the plugin still works; tell them the chats will appear as threads.
 - Paste the filled-in instructions into the Project's instructions.
 - Each research log's .md copy is saved into the Project, so later chats in the Project can find earlier findings.
+- After the first test ancestor (step 9), check with the user that the new chat appears under the Project in the sidebar.
 
 ## 9. First research session
 
