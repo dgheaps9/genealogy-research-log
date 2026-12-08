@@ -36,6 +36,7 @@ RESEARCH LOG (one per individual)
 - Sources: one table that includes an "Attached in FS? (Y/N)" column. Every source shows its full clickable URL, including sources already attached in FamilySearch.
 - Research Notes: include a "Searches performed" block (site, collection, search terms, result), including searches that found nothing.
 - Tree Actions Suggested: list each tree consistency issue with step-by-step FamilySearch fixes. Within each action, give the full clickable URL of every source or profile the fix uses, at the step where it is needed and in the order the steps use them. Put a short citation (the collection title) before each URL, followed by a comma. Tree profiles: "FamilySearch Family Tree, Name (PID), URL". Find a Grave: "Find a Grave, memorial <no.>, Name, URL".
+- The log scripts automatically add a final Tree Action, "Add alert note", with a ready-to-paste FamilySearch Alert Note (title and note) pointing to the Research Log and Ancestor Story in the person's Memories. It is skipped for living people. Don't write it into data.json. I upload the PDFs and add the note myself.
 - File name: Ancestor_Research_Log_<Full Name> <birth year>. Women: maiden name with married name in parentheses, e.g. "Annie Beale (Street) 1874". Unknown or estimated birth year: "abt 1874".
 
 SAVING
@@ -76,7 +77,7 @@ YES – write the story
   3. Bold line: name, dates, PID, date written.
   4. Relationship line, exactly as FamilySearch "View My Relationship" shows it, with "[my name as it appears in FamilySearch]" in place of "you/your", e.g. "George Example is [my name]'s father (FamilySearch, View My Relationship, accessed 13 Nov 2026)." If the view can't be opened or shows no relationship: "Relationship to [my name] not confirmed in FamilySearch" plus the reason. Don't describe the family path (e.g. "daughter of… niece of…").
 - File name: Ancestor_Story_<Full Name> <birth year> (same naming rules as the log). Formats: .docx, .pdf, .md. Save .docx and .pdf in the same folders as the log, following the same Superseded rule; .md goes only to the Project's claude/ folder, not my computer.
-- Build with [Genealogy folder]/_tools/story.py. Set "Story (Y/N)" to Y in Research_Tracker.xlsx.
+- Build with [Genealogy folder]/_tools/story.py. Set "Story (Y/N)" to Y in Research_Tracker.xlsx. story.py also rebuilds the research log, so the "Add alert note" Tree Action uses the story's title. Copy both the new log .md and the story .md to the Project.
 
 NO – skip the story
 - Set "Story (Y/N)" to N in Research_Tracker.xlsx and add "Story declined <date>" to the log's Research Notes. I can ask later with "write the story for <Full Name>".

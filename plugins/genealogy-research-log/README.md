@@ -5,7 +5,7 @@ A free Claude plugin for family historians. Give Claude an ancestor's name and F
 - vital events, spouses and children, each with a confidence level (Proven / Probable / Possible)
 - a Sources table with full citations, a clickable link for every source, and whether it is already attached in FamilySearch
 - research notes, including every search performed (even those that found nothing)
-- **Tree Actions Suggested** — step-by-step fixes for problems in your FamilySearch tree, with a citation and link at each step
+- **Tree Actions Suggested** — step-by-step fixes for problems in your FamilySearch tree, with a citation and link at each step, ending with a ready-to-paste FamilySearch **Alert Note** that warns other users to read your log and story (upload their PDFs to Memories) before changing the person
 
 After each log, Claude offers an optional **Ancestor Story** — a warm, footnoted life story ("The Life of Mary Example, 1874–1940") written from the same research, with your FamilySearch relationship and what each occupation involved in its time and place. When you have fixed your tree, say **"fixed, run again"** and Claude re-checks FamilySearch and updates the log and story.
 
@@ -72,7 +72,7 @@ After setup: **"Research Mary Example, FamilySearch ID ABCD-123, born 1874 in Tu
 
 ## Updating
 
-Update the plugin in Claude, then say **"Update my genealogy toolkit."** Claude copies the new and changed scripts into `Genealogy/_tools` (your logs, data and tracker entries are kept). Updating to 0.5.0 also offers to move your existing logs into the family folders: Claude backs up the folder, shows you every move first, and moves nothing until you approve. If you pasted Project instructions from an earlier version, ask Claude for the new sections to add (0.5.0: the new SAVING section; 0.4.0: site selection by place lived, KEEPING USAGE DOWN, and the rerun lines under SKILLS; 0.3.0: ANCESTOR STORY and SKILLS).
+Update the plugin in Claude, then say **"Update my genealogy toolkit."** Claude copies the new and changed scripts into `Genealogy/_tools` (your logs, data and tracker entries are kept). Updating to 0.5.0 also offers to move your existing logs into the family folders: Claude backs up the folder, shows you every move first, and moves nothing until you approve. If you pasted Project instructions from an earlier version, ask Claude for the new sections to add (0.6.0: the alert note line under RESEARCH LOG and the story.py line under YES – write the story; 0.5.0: the new SAVING section; 0.4.0: site selection by place lived, KEEPING USAGE DOWN, and the rerun lines under SKILLS; 0.3.0: ANCESTOR STORY and SKILLS).
 
 ## Your responsibilities
 
@@ -87,6 +87,7 @@ This plugin is not affiliated with or endorsed by FamilySearch, Ancestry, Findmy
 
 Free to use, share and change under the MIT License (see LICENSE).
 
+0.6.0 — alert note: every log (except for living people) ends with an "Add alert note" Tree Action — a ready-to-paste FamilySearch Alert Note pointing other users to the Research Log and Ancestor Story in Memories, with the steps to add it; new `_tools/researcher.txt` holds your FamilySearch name for the note; story.py rebuilds the log after a story so the note uses the story title.
 0.5.0 — family folders: each person's log, story and older copies live in `Family Research Logs/<Surname> Family/<Full Name> <year> <PID>/` (non-ancestors in `XXNot in my line`); new `folders.py` (also organizes an existing flat folder, with a dry run first); tracker gets a Folder column with links; Superseded copies are kept per person.
 0.4.1 — tracker: "Still to search" now comes from the log's STILL TO SEARCH note, not from a search row that mentions it (older logs' STILL OPEN note is read too).
 0.4.0 — lower usage: sites chosen by the countries the ancestor lived in; reruns re-check FamilySearch only ("rerun with full search" to search again); fewer page reads; story context lookups capped; usage tips in setup and README.

@@ -25,7 +25,7 @@ Never change the template's formatting; `refill.py` copies its styles row by row
 | Older versions | `<person folder>/Superseded/<file name> (yyyy-mm-dd).docx` / `.pdf`. The top-level `Superseded/` keeps only tracker and script backups. |
 | `Ancestor_Story_<name>.docx` and `.pdf` | Next to the log; built by `story.py` (see the ancestor-story skill) |
 | Tracker | `Research_Tracker.xlsx`, rebuilt by `tracker.py` (keeps the user's yellow-column entries and the Story (Y/N) column; "In my line?" comes from the folder; the Folder column links to each person folder) |
-| Toolkit | `_tools/` (with `timezone.txt`: the user's time zone, used for all dates) |
+| Toolkit | `_tools/` (with `timezone.txt`: the user's time zone, used for all dates; and `researcher.txt`: the user's name as FamilySearch shows it, used in the alert note) |
 
 ## data.json
 
@@ -39,7 +39,7 @@ Start from `_tools/data_SKELETON.json`. Keys:
 - `children`: rows of `[name, birth date and place, PID, notes]`
 - `sources`: rows of `[#, full citation, {"link": url}, "Y" / "N", date accessed, findings]`. Every source gets its full URL, attached or not.
 - `notes`: list of cells. Start each with a bold label, e.g. `KEY FINDING – BIRTH (PROVEN): `. Add one `search()` row per search performed (including nothing-found and not-searched), a `CONFIDENCE KEY` row and a `STILL TO SEARCH` row (tracker.py copies this into the tracker).
-- `actions`: list of cells, each a numbered Tree Action.
+- `actions`: list of cells, each a numbered Tree Action. Do not add the alert note: `refill.py` and `makemd.py` automatically append a last action, "Add alert note" (a ready-to-paste FamilySearch Alert Note title and note naming the Research Log and Ancestor Story, with the steps to add it), except for living people. It names the person in `_tools/researcher.txt`.
 - `story` (optional): the Ancestor Story, added by the ancestor-story skill — format in `../ancestor-story/references/story-format.md`.
 - `story_status` (optional): `"N"` or `"N – awaiting answer"`, set by `story.py --status`; shown in the tracker's Story (Y/N) column.
 

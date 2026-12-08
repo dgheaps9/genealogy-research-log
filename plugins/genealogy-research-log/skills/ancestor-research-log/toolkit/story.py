@@ -7,6 +7,8 @@
 #   python3 story.py "<Full Name> <year>" --status awaiting  no answer yet: records "N – awaiting answer" (log unchanged)
 # An existing story of the same name is first copied to the person's Superseded subfolder with today's date (an existing copy is never overwritten).
 # The .md copy (for the Claude Project) goes to _claude_staging. Research_Tracker.xlsx is refreshed at the end (tracker.py).
+# After building a story (not living), the research log is rebuilt with make_log.sh so its "Add alert note" Tree Action
+# uses the story title; the new log .md also goes to _claude_staging (copy both .md files to the Project).
 #
 # "story" section of data.json (footnote markers [^1], [^2] ... match the order of "footnotes"):
 #  "story": {
@@ -178,6 +180,11 @@ def main():
         pg = subprocess.run(['pdfinfo', f'{W}/{N}.pdf'], capture_output=True, text=True).stdout
         print('pages:', (re.search(r'Pages:\s+(\d+)', pg) or [None, '?'])[1])
     else: print('NOTE: no PDF made (LibreOffice not found) - Claude will make the PDF another way')
+    # Rebuild the research log so its "Add alert note" Tree Action names the story by its title (skipped for living people,
+    # whose logs have no alert note). make_log.sh copies the old log to the person's Superseded folder first.
+    if not s.get('living'):
+        print('rebuilding the research log (alert note now uses the story title)')
+        subprocess.run(['bash', os.path.join(T, 'make_log.sh'), B] + ([nil] if nil else []), check=True)
     tracker()
     print(f'done: {G}/{sub}/{N}.docx')
 

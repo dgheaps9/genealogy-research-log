@@ -17,8 +17,11 @@ def set_bold(rpr, bold):
     return rpr
 def mkrun(text, rpr):
     r = OxmlElement('w:r'); r.append(copy.deepcopy(rpr))
-    t = OxmlElement('w:t'); t.set('{http://www.w3.org/XML/1998/namespace}space','preserve'); t.text = text
-    r.append(t); return r
+    for i, part in enumerate(str(text).split('\n')):   # a line break in the text becomes a line break in Word
+        if i: r.append(OxmlElement('w:br'))
+        t = OxmlElement('w:t'); t.set('{http://www.w3.org/XML/1998/namespace}space','preserve'); t.text = part
+        r.append(t)
+    return r
 LINK_RPR = None
 def fill_cell(tc, val, part):
     ps = tc.findall(qn('w:p')); base = first_rpr(tc)
@@ -57,6 +60,8 @@ refill(d.tables[2], data['spouses'], part)
 refill(d.tables[3], data['children'], part)
 refill(d.tables[4], data['sources'], part)
 refill(d.tables[5], [[r] for r in data['notes']], part, header=0)
-refill(d.tables[6], [[r] for r in data['actions']], part, header=0)
+import os, helpers   # Tree Actions plus the automatic Alert Note action (helpers.actions_with_alert)
+base = os.path.basename(sys.argv[3])[5:-5]
+refill(d.tables[6], [[r] for r in helpers.actions_with_alert(data, base)], part, header=0)
 d.core_properties.title = data['title']
 d.save(out)

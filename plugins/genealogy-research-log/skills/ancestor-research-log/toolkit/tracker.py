@@ -9,7 +9,7 @@ from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
 from openpyxl.worksheet.datavalidation import DataValidation
 G=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT=G+'/Research_Tracker.xlsx'
-import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import folders
+import sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import folders, helpers
 fl=lambda c: c['link'] if isinstance(c,dict) else (c if isinstance(c,str) else ''.join(s['link'] if isinstance(s,dict) else s[0] for s in c))
 keep={}
 if os.path.exists(OUT):
@@ -19,6 +19,10 @@ if os.path.exists(OUT):
             k0,k2=r[0],str(r[2])
             if k0.endswith(' abt') and not k2.startswith('abt'): k0,k2=k0[:-4],'abt '+k2   # older rows split 'abt' wrongly
             keep[(k0,k2)]=(r[7],r[9],r[12] if len(r)>12 else None)
+import zipfile
+def _has_alert(p):   # logs built since 7 Dec 2026 end with the automatic Alert Note action
+    try: return helpers.ALERT_MARK in zipfile.ZipFile(p).read('word/document.xml').decode('utf8')
+    except Exception: return False
 rows=[]
 for f in sorted(glob.glob(G+'/_data/data_*.json')):
     b=os.path.basename(f)[5:-5]; d=json.load(open(f))
@@ -40,7 +44,7 @@ for f in sorted(glob.glob(G+'/_data/data_*.json')):
     if m: still=t[m.end():m.end()+400].lstrip(' :.-–').strip()
     done,mem,sty=keep.get((name,yr),(None,None,None))
     story='Y' if d.get('story') else (d.get('story_status') or sty)
-    rows.append([name,pid,yr,'Yes' if inline else 'No',date,'Current' if d.get('layout','current')=='current' else 'Old – rebuild',len(d['actions']),done,None,mem,still,f'https://www.familysearch.org/tree/person/details/{pid}' if pid else '',story,rel or '(main folder)'])
+    rows.append([name,pid,yr,'Yes' if inline else 'No',date,'Current' if d.get('layout','current')=='current' else 'Old – rebuild',len(d['actions'])+(1 if _has_alert(path) else 0),done,None,mem,still,f'https://www.familysearch.org/tree/person/details/{pid}' if pid else '',story,rel or '(main folder)'])
 wb=Workbook(); ws=wb.active; ws.title='Tracker'
 ws.append(['Person (log name)','FamilySearch PID','Birth year','In my line?','Log date','Log layout','Tree Actions in log','Tree Actions done','Tree Actions open','Uploaded to Memories?','Still to search','FamilySearch profile','Story (Y/N)','Folder'])
 F=Font(name='Arial',size=10); LF=Font(name='Arial',size=10,color='0563C1',underline='single')
